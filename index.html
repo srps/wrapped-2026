@@ -6,13 +6,13 @@
 <meta name="theme-color" content="#ff5626">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; media-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Sérgio’s 2026 Wrapped · @srps</title>
-<meta name="description" content="Eight coding assistants. One Mac. A Christmas release, a house in Blender and 100 prompts at 3 a.m. The other computers declined to comment.">
+<meta name="description" content="Eight coding assistants. One Mac. A hypothetical $25,000 API receipt, a Christmas release and 100 prompts at 3 a.m. The other computers declined to comment.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://srps.github.io/wrapped-2026/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sérgio’s 2026 Wrapped">
-<meta property="og:description" content="Eight coding assistants. One Mac. A Christmas release, a house in Blender and 100 prompts at 3 a.m. The other computers declined to comment.">
+<meta property="og:description" content="Eight coding assistants. One Mac. A hypothetical $25,000 API receipt, a Christmas release and 100 prompts at 3 a.m. The other computers declined to comment.">
 <meta property="og:url" content="https://srps.github.io/wrapped-2026/">
 <meta property="og:image" content="https://srps.github.io/wrapped-2026/preview.jpg">
 <meta property="og:image:secure_url" content="https://srps.github.io/wrapped-2026/preview.jpg">
@@ -22,7 +22,7 @@
 <meta property="og:image:alt" content="2026 Wrapped. A smiling vintage computer runs with a coffee in one hand. “I’ll just fix this one thing.”">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sérgio’s 2026 Wrapped">
-<meta name="twitter:description" content="Eight coding assistants. One Mac. A Christmas release, a house in Blender and 100 prompts at 3 a.m. The other computers declined to comment.">
+<meta name="twitter:description" content="Eight coding assistants. One Mac. A hypothetical $25,000 API receipt, a Christmas release and 100 prompts at 3 a.m. The other computers declined to comment.">
 <meta name="twitter:image" content="https://srps.github.io/wrapped-2026/preview.jpg">
 <meta name="twitter:image:alt" content="2026 Wrapped. A smiling vintage computer runs with a coffee in one hand. “I’ll just fix this one thing.”">
 <link rel="preload" href="media/run.webp" as="image" type="image/webp" fetchpriority="high">
@@ -128,6 +128,30 @@ details a{font-weight:800;text-underline-offset:2px}
 @media (max-width:480px){#copyLink{font-size:13px;margin-right:8px;height:36px}.dhead button#close{height:36px;width:36px}.dhead{padding-left:16px;padding-right:16px}}
 @media (max-width:350px){.dhead h2{font-size:26px}#copyLink svg{display:none}#copyLink{padding:0 .7em}}
 @media(max-height:460px) and (orientation:landscape){#roomTools button{min-height:25px;height:2.3em;padding:0 .7em}}
+#again{position:absolute;z-index:2;border-radius:8px;cursor:pointer}
+#again:focus-visible{outline:3px dashed var(--ink);outline-offset:3px}
+#again:active{transform:translate(-50%,-50%) rotate(-6deg)!important;background:#24100027}
+@media (hover:hover){#again:hover{background:#ffdf932f}}
+#priceTools{position:absolute;display:flex;align-items:center;justify-content:center;transform:translateY(-50%);gap:.67em;z-index:2}
+#mathShortcut{color:var(--ink);border:2px solid var(--ink);background:var(--paper);border-radius:50%;width:2.65em;height:2.65em;min-width:31px;min-height:31px;box-shadow:0 .17em 0 var(--ink)}
+#mathShortcut svg{height:1.55em;width:1.55em}
+#mathShortcut:hover{background:#ffcf43}
+#priceSwitch{display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:50px;background:var(--paper);box-shadow:0 .17em 0 var(--ink);padding:.22em;gap:.12em;z-index:2}
+#priceSwitch button{font-weight:860;font-size:1em;letter-spacing:-.03em;padding:.67em 1.12em;border-radius:90px;min-height:28px}
+#priceSwitch button[aria-pressed=true]{color:var(--paper);background:var(--ink)}
+#priceSwitch button[aria-pressed=false]:hover{background:#ffcf43}
+#priceTools button:focus-visible{outline:2px dashed var(--ink);outline-offset:4px}
+#menu.receipt-mode #chapters,#menu.receipt-mode .howto,#menu.receipt-mode #sources>:not(#pricingNotes){display:none}
+#menu.receipt-mode #token-heading{margin-top:.25em}
+#menu.receipt-mode #menuTitle{font-size:clamp(23px,7vw,39px)}
+#token-heading{scroll-margin-top:94px}
+#sources h3{margin:1.45em 0 .45em;font-size:19px;letter-spacing:-.025em}
+#sources #tokenTable{font-variant-numeric:tabular-nums}
+#sources #tokenTable :is(td,th):not(:first-child){text-align:right}
+#sources details.method{padding:4px 0 2px}
+#sources details.method summary{font-size:15px}
+#sources .small-print{font-size:13.6px}
+@media (max-width:480px){details{padding:0 16px 21px}#sources #tokenTable{font-size:13px}#tokenTable td,#tokenTable th{padding:7px 2px}}
 </style>
 </head>
 <body>
@@ -139,19 +163,24 @@ details a{font-weight:800;text-underline-offset:2px}
 </header>
 <div id="playCover"><button class="big" id="start"></button><span class="time" id="runtime"></span></div>
 <div id="roomTools" hidden role="group" aria-label="Try the imaginary room"><button id="finish" title="Change floor finish"></button><button id="lighting" title="Change lighting"></button></div>
+<button id="again" aria-label="Try again for another instruction" title="Try another instruction" hidden></button>
+<div id="priceTools" role="group" aria-label="Compare API cost estimates" hidden><div id="priceSwitch"><button id="cached" aria-pressed="true">With caching</button><button id="uncached" aria-pressed="false">Without caching</button></div><button id="mathShortcut" aria-label="Show estimates by assistant" title="Show estimates by assistant" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18v-5m7 5V6m7 12V9"/></svg></button></div>
 <div id="actions" hidden><button class="big" id="save"></button><button class="minor" id="copy"></button><button class="circle" id="share" aria-label="Share the recap card" title="Share card" hidden></button></div>
 <footer><div id="coverFoot"><span id="dates">Jan 01 — Dec 26, 2026</span><span id="keyHint"></span></div><span id="num" hidden></span><nav id="progress" aria-label="Jump to a chapter" hidden></nav><div id="nav" hidden><button id="prev" class="circle" aria-label="Previous chapter" title="Previous"></button><button id="toggle" class="circle"></button><button id="next" class="circle" aria-label="Next chapter" title="Next"></button></div></footer>
 <section class="sr-only" aria-live="polite" aria-atomic="true"><h1 id="srTitle"></h1><p id="srText"></p></section>
 <div id="toast" role="status" hidden></div>
 <div id="status">Unwrapping 2026…</div>
-<noscript><style>#status{display:none!important}</style>Turn on JavaScript to play this 19-chapter recap.</noscript>
+<noscript><style>#status{display:none!important}</style>Turn on JavaScript to play this 23-chapter recap.</noscript>
 </main>
 <dialog id="menu" aria-labelledby="menuTitle"><div class="dhead"><h2 id="menuTitle">Chapters</h2><button id="copyLink" hidden>Copy link</button><button id="close" aria-label="Close chapters"></button></div><div id="chapters"></div>
 <p class="howto" style="padding:0 24px 12px;margin:0;font-size:15px;font-weight:650">Swipe or use the arrow keys to move. Tap the centre or press Space to pause. Use the download arrow to save a chapter.</p>
 <details id="sources"><summary>Behind the numbers</summary>
-<p>January 1 to December 26, 2026. A snapshot of one Mac and my public GitHub activity. Other computers, deleted projects and missing logs sit this one out. The app loads its art and soundtrack from this site. It has no analytics or third-party embeds.</p>
-<p><b>At work</b> · 3,221 distinct non-merge commits I authored on the default branches available locally, across 215 dates. The last three months account for 1,602 of those commits. I counted changes by file path. In November and December, 194 commits touched infrastructure, deployment or CI files. Across the year, 74 touched benchmark files on 39 dates. These are subsets of the total. I counted commits, so one audit or benchmark run can span many changes.</p>
+<p>January 1 to December 26, 2026. A snapshot of one Mac and my public GitHub activity. My Windows desktop, WSL2, two other Macs and phone are outside this snapshot. I didn’t extrapolate to other devices or to projects without local records. The app loads its art and soundtrack from this site. It has no analytics or third-party embeds.</p>
+<p><b>At work</b> · 3,221 distinct non-merge commits I authored on the default branches available locally, across 215 dates. The last three months account for 1,602 of those commits. Commit and pull request counts miss time spent on research, scoping work and waiting for product decisions. I also worked on search, AI agents and testing. I used file paths for the infrastructure and benchmark counts. In November and December, 194 commits touched infrastructure, deployment or CI files. Across the year, 74 touched benchmark files on 39 dates. These are subsets of the total. I counted commits, so one audit or benchmark run can span many changes.</p>
+<p><b>Ontology</b> · I researched and built this entire project on my own. I defined a vocabulary, modelled relationships, wrote rules to check the graph and tested what it could infer. The whole project accounts for 2,169 of my 3,221 work commits (67%) across 132 dates. This includes implementation and testing. The coffee graph is for the roast.</p>
 <p><b>After hours</b> · GitHub credited me with 1,463 commits across 13 public repositories. I opened 274 public pull requests and 263 of those had merged by the cutoff. For Conduit, 248 of my 251 pull requests merged, 119 issues closed and I published <a href="https://github.com/srps/Conduit/releases" target="_blank" rel="noopener noreferrer">22 releases</a>.</p>
+<p><b>New workflow</b> · I stopped writing code by hand and used agents to build entire projects in languages I’m still learning. My job became writing specs, reviewing changes and deciding what would count as correct. The 10+ languages include programming, scripting and specification languages in my local commits. Swift, TLA+ and Rust all made the keyboard. It’s a sample, and says nothing about fluency.</p>
+<p><b>Formal methods</b> · When a problem calls for it, I model how a system behaves in TLA+ or write a proof in Lean. For property-based testing, I use fast-check and Hypothesis to generate inputs and look for counterexamples.</p>
 <p><b>Benchmarks</b> · I built tools to compare coding agents on the same assignments, evaluated models on synthetic cases and checked inference speed against output quality. The 74-commit figure covers work repositories only.</p>
 <p><b>My coding assistants</b> · I counted saved sessions with user activity in each app. Two chats about the same task still count as two chats. These aren’t tasks, hours or a ranking of the tools.</p>
 <table aria-label="Saved sessions by coding assistant"><thead><tr><th scope="col">Assistant</th><th scope="col">Saved chats</th></tr></thead><tbody id="chatTally"></tbody><tfoot><tr><td>One Mac</td><td>1,940</td></tr></tfoot></table>
@@ -160,41 +189,71 @@ details a{font-weight:800;text-underline-offset:2px}
 <p><b>GitHub Copilot</b> · 236 VS Code chats and three CLI sessions. <b>OpenCode</b> · 104 top-level sessions across two local storage formats. <b>Pi</b> · 64 sessions with user messages. <b>Gemini CLI</b> · 18 chats with text input, excluding tool responses. I counted session IDs once within each tool.</p>
 <p><b>Models</b> · Z.ai’s GLM models returned output in 24 OpenCode sessions and 12 Pi sessions. Those chats are already counted under the apps that ran them.</p>
 <p><b>One Tuesday</b> · August 18 has dated input in six tools. That doesn’t mean they were all running at once. The room in the home chapter is an illustration. Try changing the floor or light to pause and compare.</p>
-<p><b>Codex</b> · Across 380 interactive chats with text prompts, I counted messages from the available local history. Separately, Codex logged 142 spawned helper threads and 436 non-interactive runs. The 12.2 billion tokens include repeated context, including cached input, from interactive Codex chats with recorded usage. They aren’t a bill.</p>
+<p><b>Codex</b> · Across 380 interactive chats with text prompts, I counted messages from the available local history. Separately, Codex logged 142 spawned helper threads and 436 non-interactive runs. Interactive chats alone logged 12.2 billion tokens. About 98% of their input came from the cache. Adding activity such as background work, helpers and automated reviews brings the Codex total to 15.4 billion.</p>
 <p><b>My prompts</b> · 2,369 text prompts in interactive Codex logs after filtering out tagged events, background runs, delegated threads and empty messages. Word counts use the median by calendar quarter, rounded to the nearest whole word. Hours use my local clock. The repeated three-word prompt ignores case and trailing punctuation.</p>
+<section id="pricingNotes"><h3 id="token-heading" tabindex="-1">What would I have paid at API rates?</h3>
+<p id="cachedSummary">Roughly <b>$25,000 with caching</b> on one Mac. The tools logged <b>22.5 billion tokens</b>, worth about <b>$9,700</b> at model list prices. Filling gaps in the saved sessions brings the estimate to <b>47.5 billion</b>. The low and high scenarios give 34–56 billion tokens and $16,000–$34,000. These are hypothetical costs.</p>
+<p id="fullSummary" hidden>About <b>$196,000 without caching</b> on one Mac. Here every repeat costs the full input price. The same 47.5 billion tokens come from 22.5 billion logged tokens plus an estimate for missing usage. The low and high scenarios give $138,000–$233,000. With discounted cache reads, my middle estimate drops to <b>$25,000</b>.</p>
+<table id="tokenTable" aria-labelledby="token-heading"><thead><tr><th scope="col">Assistant</th><th scope="col">Logged</th><th scope="col">Est. total</th><th scope="col">Est. USD</th></tr></thead>
+<tbody><tr><td>Claude Code</td><td>5.50B</td><td>21.3B</td><td>$12,200</td></tr>
+<tr><td>Codex</td><td>15.44B</td><td>15.44B</td><td>$5,700</td></tr>
+<tr><td>Cursor</td><td>—</td><td>7.8B</td><td>$6,000</td></tr>
+<tr><td>Antigravity</td><td>877M</td><td>1.75B</td><td>$730</td></tr>
+<tr><td>GitHub Copilot</td><td>11M</td><td>480M</td><td>$350</td></tr>
+<tr><td>OpenCode</td><td>272M</td><td>272M</td><td>$80</td></tr>
+<tr><td>Pi</td><td>244M</td><td>244M</td><td>$60</td></tr>
+<tr><td>Gemini CLI</td><td>167M</td><td>167M</td><td>$40</td></tr></tbody>
+<tfoot><tr><td>One Mac</td><td>22.5B</td><td>47.5B</td><td>~$25K</td></tr></tfoot></table>
+<p class="small-print">B means billion, M means million. I rounded each row separately. Estimated totals include the logged amount. Cursor’s counters were empty.</p>
+<p><b>Why so many?</b> · Every time a model reads the same code or chat again, that context counts again. I counted inputs, cache reads and writes, and outputs, including helper runs where available. I removed duplicate records and known inherited counters. Assistant logs can still overlap or have gaps. I counted chats separately, using main sessions only.</p>
+<p><b>Filling the gaps</b> · For 299 Claude Code chats missing counters, I used tokens per message from 49 chats grouped by length. For Cursor, I estimated context growth across 65,067 assistant replies using 29 saved context sizes, plus output and reasoning. For older Antigravity sessions I used steps in similar-sized chats. In Copilot I used tool rounds and saved prompt sizes. The range varies Claude’s per-message usage, Cursor’s context and cache assumptions, other missing activity and proxy prices. The range is illustrative.</p>
+<details class="method"><summary>How the scenarios work</summary>
+<p>For Claude Code I grouped chats by 1–5, 6–19 and 20 or more messages. Each group uses the pooled tokens per message for the middle estimate and the lower and upper quartiles of per-chat rates for the two alternatives. I applied the model and cache mix recorded that month.</p>
+<p>For Cursor I used the median saved context size at different conversation lengths. I varied that curve from 50% to 120% with 85% as the middle case. I assumed 80–97% of the reusable context was cached, with 91% in the middle. I used saved character counts to approximate output and allowed extra tokens for reasoning.</p>
+<p>I tested half to one and a half times the estimated missing Antigravity volume. Earlier Copilot rounds used 40–100% of the last prompt size. The middle estimate uses 70%. These assumptions affect the same Mac only.</p>
+</details>
+<p><b>The cache switch</b> · About 95% of the estimated volume was repeated input read from cache. The $25K estimate uses discounted reads. If I priced the same input at full rates every time, the estimate would rise to about $196K. Both numbers are hypothetical.</p>
+<p><b>Rates</b> · Standard USD token prices checked December 26, 2026, with model-specific input, cache and output rates and long-context pricing where available. I used the observed model mix where possible, comparable models for unpriced aliases and a midrange model for automated reviews. Tool fees, subscriptions, taxes and negotiated discounts are excluded.</p>
+<p class="small-print"><a href="https://developers.openai.com/api/docs/pricing/" target="_blank" rel="noopener noreferrer">OpenAI</a> · <a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">Google</a> · <a href="https://cursor.com/docs/models" target="_blank" rel="noopener noreferrer">Cursor</a> · <a href="https://docs.grok.com/developers/models/grok-4.6" target="_blank" rel="noopener noreferrer">Grok</a> · <a href="https://docs.z.ai/guides/overview/pricing" target="_blank" rel="noopener noreferrer">Z.ai</a> · <a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener noreferrer">DeepSeek</a></p>
+</section>
+<h3>Projects and credits</h3>
 <p><b>Public projects</b> · <a href="https://github.com/srps/agent-skills" target="_blank" rel="noopener noreferrer">Agent Skills</a>, <a href="https://github.com/srps/Conduit" target="_blank" rel="noopener noreferrer">Conduit</a>, <a href="https://github.com/srps/unrealtournament" target="_blank" rel="noopener noreferrer">UT99 on Mac</a>, <a href="https://github.com/srps/fx-embedded" target="_blank" rel="noopener noreferrer">fx on Switch</a> and <a href="https://github.com/srps/charm-pokemon" target="_blank" rel="noopener noreferrer">Charm Pokémon</a>.</p>
 <p>Inspired by <a href="https://github.com/pingdotgg/t3code/tree/main/apps/web/src/components/wrapped" target="_blank" rel="noopener noreferrer">T3 Code Wrapped</a>. Original art made with the built-in image generator. Music made with Sound and edited to fit the story. Set in Anton and DM Sans.</p>
 </details>
 </dialog>
-<audio id="score" preload="auto" src="media/score.mp3"></audio>
+<audio id="score" preload="auto" src="media/score.mp3?v=160"></audio>
 <script>
 'use strict';
-const assets={"boss": "media/boss.webp", "guard": "media/guard.webp", "heart": "media/heart.webp", "night": "media/night.webp", "play": "media/play.webp", "run": "media/run.webp", "speed": "media/speed.webp", "stack": "media/stack.webp", "tiny": "media/tiny.webp"};
+const assets={"boss": "media/boss.webp", "guard": "media/guard.webp", "heart": "media/heart.webp", "judge": "media/judge.webp", "night": "media/night.webp", "play": "media/play.webp", "run": "media/run.webp", "speed": "media/speed.webp", "stack": "media/stack.webp", "tiny": "media/tiny.webp"};
 const $=id=>document.getElementById(id);
 const K='#17130f',P='#fff0ce',R='#ff5626',Y='#ffcf43',G='#acddae',B='#a0c9ff',V='#cbb7fc',F='#ffb7bd',N='#242442';
 const scenes=[
  {name:'Cover',at:0,bg:P,art:'run',title:'Sérgio’s 2026 Wrapped',body:'My year in code, lightly roasted.'},
  {name:'The first hire',at:3,bg:Y,art:'stack',tag:'January 15   /   First side quest',title:'I wrote a guide to writing guides.',body:'I made an AI skill that writes instructions for other coding agents.',joke:'Two weeks in, I’d automated onboarding.'},
  {name:'The auditions',at:10,bg:V,tag:'The auditions   /   2026',title:'8 coding assistants.',body:'By December I’d built a tool to give agents identical coding tasks and grade their work.',joke:'The free trial became a job interview.',desc:'Cursor, Codex, Gemini CLI, GitHub Copilot, OpenCode, Pi, Claude Code and Antigravity.'},
- {name:'The day job',at:24,bg:G,tag:'The day job   /   215 active days',title:'3,221 work commits.',body:'I worked on search, AI agents and testing. I saved 1,602 commits for the last quarter.',joke:'Pacing is a 2027 problem.',desc:'Monthly work commit totals from January to December were 51, 74, 211, 148, 248, 198, 255, 276, 158, 590, 512 and 500.'},
- {name:'The tiny app',at:32,bg:P,art:'tiny',tag:'June onward   /   Conduit',title:'93% of my public commits.',body:'Of my 1,463 public commits, 1,357 went to Conduit, a Mac proxy app that fits in the menu bar.',joke:'Tiny icon. 251 pull requests.'},
- {name:'Work–life balance',at:39,bg:B,art:'play',tag:'May to September   /   Side quests',title:'Work–life balance.',body:'I put Unreal Tournament on a Mac. Then I put a coding agent on my Nintendo Switch.',joke:'I got the devices backwards.'},
- {name:'The promotion',at:52,bg:Y,art:'boss',tag:'January–June   /   July–December',title:'2 → 140 Codex subagents.',body:'Two helper threads in the first half. Then 140 in the second, plus 436 automated Codex runs.',joke:'I’m middle management on my own laptop.'},
- {name:'The short version',at:59,bg:F,tag:'My Codex prompts   /   By quarter',title:'Fewer words. More orders.',body:'My median prompt shrank from 36 words to 21. I sent 134 prompts in Q1 and 1,531 in Q4.',joke:'I sent “commit and push” eight times.',desc:'Median words per prompt by quarter, rounded. Q1 36, Q2 37, Q3 27, Q4 21.'},
- {name:'The fine print',at:66,bg:K,fg:P,tag:'The token count   /   Codex chats',title:'12.2 billion tokens.',body:'98% of the input came from cache.',joke:'“As per my previous 11.96 billion tokens…”'},
- {name:'Patch season',at:72,bg:B,art:'guard',tag:'November & December   /   Security',title:'Patch season.',body:'I took over infrastructure upgrades, config, patches and automation. I also ran security audits for other projects.',joke:'“While you’re here…” became my job title.',desc:'194 work commits touched infrastructure or CI paths in November and December.'},
- {name:'Under the hood',at:80,bg:G,tag:'Machine learning   /   December',title:'I built the engine.',body:'I wrote CPU inference engines and fused operations in ML graphs. Three calculations, one pass.',joke:'Even my matrix multiplications carpool.',desc:'Query, key and value projections can be computed together in a fused operation.'},
- {name:'The speed trials',at:87,bg:Y,art:'speed',tag:'Benchmarks   /   74 commits',title:'39 days on the bench.',body:'I built benchmarks to compare inference speed and check that different engines agreed.',joke:'Being wrong, but faster, didn’t count.'},
- {name:'The night shift',at:94,bg:N,fg:P,art:'night',tag:'The night shift   /   Local time',title:'3 AM.',body:'I sent Codex 100 prompts between 3 and 4 a.m. Between 7 and 8 a.m.? Zero.',joke:'I’m a morning person. Just from the night before.'},
- {name:'The Christmas build',at:100,bg:'#ff976b',tag:'Maintaining Conduit   /   Dec 25',title:'22 releases.',body:'I maintain Conduit end to end, from code and tests to docs and updates. I shipped v0.8.0 on Christmas Day.',joke:'Some people got socks. I shipped SOCKS5.',desc:'248 of my 251 Conduit pull requests merged. The project closed 119 issues.'},
- {name:'My favourite user',at:114,bg:F,art:'heart',tag:'One last side quest   /   January–August',title:'1,025 Pokémon.',body:'A 30-minute terminal greeter grew into a full Pokédex for my daughter.',joke:'Every bit of scope creep was worth it.'},
- {name:'My recap card',at:121,bg:P,art:'boss',title:'The accidental manager.',body:'Sérgio’s 2026 Wrapped. 3,221 work commits. 1,463 public GitHub commits. 1,940 saved chats across eight coding assistants. 142 Codex subagent threads. 100 Codex prompts at 3 a.m. Zero at 7 a.m.'},
- {name:'Eight inboxes',at:16,bg:'#a9e3ce',tag:'One Mac   /   Eight assistants',title:'1,940 saved chats.',body:'I saved 400 Cursor chats in Q2. In October alone, I sent Claude Code 857 messages.',joke:'The other computers declined to comment.',desc:'Cursor 639, Codex 380, Claude Code 358, GitHub Copilot 239, Antigravity 138, OpenCode 104, Pi 64 and Gemini CLI 18. Counts are saved sessions on one Mac.'},
- {name:'The group project',at:46,bg:'#ffad80',tag:'August 18   /   The group project',title:'6 assistants. One Tuesday.',body:'I used Cursor, Claude Code, Antigravity, GitHub Copilot, Codex and Pi in a single day.',joke:'A group project with one human.'},
- {name:'The home build',at:107,bg:'#adcfff',tag:'Away from the keyboard   /   Almost',title:'The home build.',body:'I modelled our house in Blender to try out materials and see how the light would fall.',joke:'I gave beige a staging environment.',desc:'An imaginary room with three floor finishes and two lighting options. Change either setting to compare them.'}
+ {name:'The day job',at:24,bg:G,tag:'The day job   /   215 active days',title:'3,221 work commits.',body:'1,602 landed in Q4. Commit and PR counts miss the time I spent scoping work and waiting for product decisions.',joke:'Still no green square for patience.',desc:'Monthly work commit totals from January to December were 51, 74, 211, 148, 248, 198, 255, 276, 158, 590, 512 and 500.'},
+ {name:'The tiny app',at:40,bg:P,art:'tiny',tag:'June onward   /   Conduit',title:'93% of my public commits.',body:'Of my 1,463 public commits, 1,357 went to Conduit, a Mac proxy app that fits in the menu bar.',joke:'Tiny icon. 251 pull requests.'},
+ {name:'Work–life balance',at:47,bg:B,art:'play',tag:'May to September   /   Side quests',title:'Work–life balance.',body:'I put Unreal Tournament on a Mac. Then I put a coding agent on my Nintendo Switch.',joke:'I got the devices backwards.'},
+ {name:'The promotion',at:60,bg:Y,art:'boss',tag:'January–June   /   July–December',title:'2 → 140 Codex subagents.',body:'Two helper threads in the first half. Then 140 in the second, plus 436 automated Codex runs.',joke:'I’m middle management on my own laptop.'},
+ {name:'The short version',at:83,bg:F,tag:'My Codex prompts   /   By quarter',title:'Fewer words. More orders.',body:'My median prompt shrank from 36 words to 21. I sent 134 prompts in Q1 and 1,531 in Q4.',joke:'I sent “commit and push” eight times.',desc:'Median words per prompt by quarter, rounded. Q1 36, Q2 37, Q3 27, Q4 21.'},
+ {name:'The token count',at:90,bg:K,fg:P,tag:'One Mac   /   8 assistants   /   Estimate',title:'About 47.5 billion tokens.',body:'22.5B logged. Roughly 25B inferred.',joke:'Windows, WSL2, my other two Macs and my phone declined to comment.',desc:'The scenarios span 34 to 56 billion tokens, including repeated context. Nothing was added for other devices.',slug:'tokens'},
+ {name:'Patch season',at:104,bg:B,art:'guard',tag:'November & December   /   Security',title:'Patch season.',body:'I took over infrastructure upgrades, config, patches and automation. I also ran security audits for other projects.',joke:'“While you’re here…” became my job title.',desc:'194 work commits touched infrastructure or CI paths in November and December.'},
+ {name:'Under the hood',at:112,bg:G,tag:'Machine learning   /   December',title:'I built the engine.',body:'I wrote CPU inference engines and fused operations in ML graphs. Three calculations, one pass.',joke:'Even my matrix multiplications carpool.',desc:'Query, key and value projections can be computed together in a fused operation.'},
+ {name:'The speed trials',at:119,bg:Y,art:'speed',tag:'Benchmarks   /   74 commits',title:'39 days on the bench.',body:'I built benchmarks to compare inference speed and check that different engines agreed.',joke:'Being wrong, but faster, didn’t count.'},
+ {name:'The night shift',at:126,bg:N,fg:P,art:'night',tag:'The night shift   /   Local time',title:'3 AM.',body:'I sent Codex 100 prompts between 3 and 4 a.m. Between 7 and 8 a.m.? Zero.',joke:'I’m a morning person. Just from the night before.'},
+ {name:'The Christmas build',at:132,bg:'#ff976b',tag:'Maintaining Conduit   /   Dec 25',title:'22 releases.',body:'I maintain Conduit end to end, from code and tests to docs and updates. I shipped v0.8.0 on Christmas Day.',joke:'Some people got socks. I shipped SOCKS5.',desc:'248 of my 251 Conduit pull requests merged. The project closed 119 issues.'},
+ {name:'My favourite user',at:146,bg:F,art:'heart',tag:'One last side quest   /   January–August',title:'1,025 Pokémon.',body:'A 30-minute terminal greeter grew into a full Pokédex for my daughter.',joke:'Every bit of scope creep was worth it.'},
+ {name:'My recap card',at:153,bg:P,art:'boss',title:'The accidental manager.',body:'Sérgio’s 2026 Wrapped. 3,221 work commits. 1,463 public GitHub commits. 1,940 saved chats across eight coding assistants. About $25,000 in estimated API value on one Mac. 100 Codex prompts at 3 a.m. Zero at 7 a.m.'},
+ {name:'Eight inboxes',at:16,bg:'#a9e3ce',tag:'One Mac   /   Eight assistants',title:'1,940 saved chats.',body:'I saved 400 Cursor chats in Q2. In October alone, I sent Claude Code 857 messages.',joke:'Eight ways to hear “You’re absolutely right.”',desc:'Cursor 639, Codex 380, Claude Code 358, GitHub Copilot 239, Antigravity 138, OpenCode 104, Pi 64 and Gemini CLI 18. Counts are saved sessions on one Mac.'},
+ {name:'The group project',at:54,bg:'#ffad80',tag:'August 18   /   The group project',title:'6 assistants. One Tuesday.',body:'I used Cursor, Claude Code, Antigravity, GitHub Copilot, Codex and Pi in a single day.',joke:'A group project with one human.'},
+ {name:'The home build',at:139,bg:'#adcfff',tag:'Away from the keyboard   /   Almost',title:'The home build.',body:'I modelled our house in Blender to try out materials and see how the light would fall.',joke:'I gave beige a staging environment.',desc:'An imaginary room with three floor finishes and two lighting options. Change either setting to compare them.'},
+ {name:'The API receipt',at:96,bg:'#ff9873',tag:'One Mac   /   Hypothetical API cost in USD',title:'About $25,000 with caching.',body:'At standard API prices, I’d be looking at roughly $16K to $34K. That’s a hypothetical receipt.',joke:'My cheapest prompt? Closing the lid.',desc:'At full input rates the same usage would be about $196,000. Switch between the two estimates to compare.',slug:'receipt'},
+ {name:'A team of one',at:32,bg:V,tag:'Ontology   /   132 active days',title:'A team of one.',body:'I researched and built an entire ontology system solo. It maps relationships between concepts. That’s 2,169 commits, 67% of my work total.',joke:'I finally documented my dependency on coffee.',desc:'An example graph links me to coffee, a drink that contains caffeine.',slug:'ontology'},
+ {name:'My new keyboard',at:67,bg:'#a7dfca',tag:'New workflow   /   10+ languages',title:'I stopped writing code by hand.',body:'I built entire projects in languages I’m still learning. I wrote specs, directed agents and reviewed their work.',joke:'My main language? “No, like this.”',desc:'The keyboard mixes programming, scripting and specification languages, including Swift, TLA+ and Rust. Press Try again for another instruction.',slug:'workflow'},
+ {name:'Prove it',at:75,bg:'#ffdb83',art:'judge',tag:'Formal methods   /   Property testing',title:'Prove it.',body:'I started modelling tricky cases in TLA+ and writing proofs in Lean. fast-check and Hypothesis hunt for counterexamples.',joke:'“Works on my machine” is inadmissible.',desc:'I use formal methods where they help. The judge holds up a check mark and raises a gavel.',slug:'proofs'}
 ];
 const stories=scenes.map((s,id)=>({...s,id})).sort((a,b)=>a.at-b.at);
-const end=128,last=stories.length-1,imgs={},mx=Math.max,mn=Math.min,clamp=x=>mn(1,mx(0,x)),ease=t=>1-(1-clamp(t))**4;
+const end=160,last=stories.length-1,imgs={},mx=Math.max,mn=Math.min,clamp=x=>mn(1,mx(0,x)),ease=t=>1-(1-clamp(t))**4;
 const fmt=n=>n.toLocaleString('en-US'),pad=n=>String(n).padStart(2,'0');
 const lengthOf=i=>(stories[i+1]?.at||end)-stories[i].at;
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -290,7 +349,10 @@ const sets={
  14:[['1,025',168,124],['POKÉMON',100,90]],
  16:[['1,940',175,125],['SAVED CHATS',84,66]],
  17:[['6 ASSISTANTS.',86,81],['ONE TUESDAY.',89,81]],
- 18:[['THE HOME',103,92],['BUILD.',139,110]]
+ 18:[['THE HOME',103,92],['BUILD.',139,110]],
+ 20:[['A TEAM',112,91],['OF ONE.',131,100]],
+ 21:[['I STOPPED',93,87],['WRITING CODE',85,84],['BY HAND.',102,90]],
+ 22:[['PROVE IT.',149,139]]
 };
 function headLine(id,s,x,y,w,h,fg,align){
  if(id===6&&s.includes('→')){
@@ -306,9 +368,9 @@ function headLine(id,s,x,y,w,h,fg,align){
  let accent=(id===4&&s.includes('%'))||(id===14&&s!=='POKÉMON')?'#e3421c':(id===12?Y:fg);
  poster(s,x,y,w,h,accent,align)
 }
-const mobileSettings={1:[.54,16.9,285],2:[.67,17.4,272],3:[.71,17.4,265],4:[.76,16.8,280],5:[.62,17.2,270],6:[.71,16.5,265],7:[.67,16.8,245],9:[.63,16.5,258],10:[.65,17.3,268],11:[.58,17.1,255],12:[.76,17.5,275],13:[.67,16.7,255],14:[.70,18.2,287],16:[.58,16.3,315],17:[.78,17.4,308],18:[.56,16.7,315]};
+const mobileSettings={1:[.54,16.9,285],2:[.67,17.4,272],3:[.71,17.4,265],4:[.76,16.8,280],5:[.62,17.2,270],6:[.71,16.5,265],7:[.67,16.8,245],9:[.63,16.5,258],10:[.65,17.3,268],11:[.58,17.1,255],12:[.76,17.5,275],13:[.67,16.7,255],14:[.70,18.2,287],16:[.58,16.3,315],17:[.78,17.4,308],18:[.56,16.7,315],20:[.65,16.9,276],21:[.558,16.7,248],22:[.74,16.8,295]};
 function article(i){
- let s=scenes[i],fg=s.fg||K,p=mobile,al=p?'center':'left',lines=sets[i],sd=mobileSettings[i];
+ let s=i===21?{...scenes[i],joke:keyboardJokes[keywordIndex]}:scenes[i],fg=s.fg||K,p=mobile,al=p?'center':'left',lines=sets[i],sd=mobileSettings[i];
  let cx=p?215:94,w=p?375:(i===4?635:i===2?610:625);
  let gap=(i===3||i===14)?(p?22:47):(p?10:21);
  let total=lines.reduce((z,r)=>z+(p?r[2]*sd[0]:r[1]),0)+(lines.length-1)*gap;
@@ -329,6 +391,9 @@ function article(i){
  if(i===12)enter(.26,()=>scribble(p?121:97,y+(p?6:14),p?191:376,R,0));
  if(i===5)enter(.27,()=>scribble(p?124:100,y+(p?4:8),p?185:381,K,0));
  if(i===2)enter(.23,()=>{if(!p)rays(300,top+18,85,K);else rays(289,top+9,43,K)});
+ if(i===21)enter(.25,()=>scribble(p?139:100,y+(p?3:12),p?168:347,R,-1));
+ if(i===22)enter(.25,()=>scribble(p?104:96,y+(p?5:12),p?220:443,R,-1));
+ if(i===20)enter(.25,()=>scribble(p?191:292,y+(p?3:12),p?115:286,R,-1));
  if(i===17)enter(.25,()=>scribble(p?139:184,y+(p?9:17),p?180:384,K,-1));
  const yArt=p?y+gh/2+17:419;
  const side=p?gh:610;
@@ -337,15 +402,17 @@ function article(i){
    if(i===2)toolsArt(p?215:1042,yArt,p?307:562);
    else if(i===16)ledger(p?215:1040,yArt,p?346:573);
    else if(i===17)team(p?215:1040,yArt,p?349:585);
+   else if(i===21)keyBoard(p?215:1047,yArt,p?313:593);
+   else if(i===20)ontology(p?215:1047,yArt,p?343:565);
    else if(i===18)room(p?215:1040,p?yArt-21:yArt-31,p?309:568);
    else if(i===3)bars(p?215:1043,yArt,p?365:592,fg);
    else if(i===10)engineArt(p?215:1040,yArt,p?345:583);
    else if(i===13)releases(p?215:1040,yArt,p?278:536);
    else if(i===7)shorter(p?215:1040,yArt,p?353:562);
    else{
-    let col={1:'#ffad35',4:'#ffc943',5:'#ffefcf',6:'#ffe896',9:'#ffe7a4',11:'#ffad30',12:'#414271',14:'#ffd0bd'}[i];
+    let col={1:'#ffad35',4:'#ffc943',5:'#ffefcf',6:'#ffe896',9:'#ffe7a4',11:'#ffad30',12:'#414271',14:'#ffd0bd',22:'#ffab64'}[i];
     let x=p?215:1048;let off=0;
-    if(i===14||i===6||i===4)burst(x,yArt,side*.43,.78,15,col,'',0,5);
+    if(i===14||i===6||i===4||i===22)burst(x,yArt,side*.43,.78,15,col,'',0,5);
     else circ(x,yArt,side*.425,col);
     if(i===12){for(let j=0;j<6;j++){let a=j*1.18;spark(x+Math.cos(a)*side*.49,yArt+Math.sin(a)*side*.39,side*(.015+.009*Math.sin(T*3+j)),P)}}
     art(s.art,x,yArt+off,side*(i===1?1.12:1.01),side*(i===1?1.02:1));
@@ -418,17 +485,17 @@ function billions(){
   if(!p&&xx>150&&xx<1290&&yy>100&&yy<695)continue;
   spark(xx,yy,(p?4:6)+k*co()*(p?10:17),i%3===0?Y:i%3===1?P:R,i*4);
  }
- enter(0,()=>label(scenes[8].tag,x,p?177:174,p?12:17,P,'center'));
+ enter(0,()=>label(scenes[8].tag,x,p?159:174,p?11.8:17,P,'center'));
  if(p){
-  enter(.08,()=>poster('12.2',215,215,335,150,Y,'center'));
-  enter(.17,()=>poster('BILLION',215,382,369,104,P,'center'));
-  enter(.28,()=>poster('TOKENS',215,502,259,54,Y,'center'));
+  enter(.08,()=>poster('47.5',215,196,334,146,Y,'center'));
+  enter(.17,()=>poster('BILLION',215,360,369,102,P,'center'));
+  enter(.28,()=>poster('TOKENS',215,480,259,54,Y,'center'));
  }else{
-  enter(.08,()=>poster('12.2 BILLION',720,229,1185,205,Y,'center'));
+  enter(.08,()=>poster('47.5 BILLION',720,229,1185,205,Y,'center'));
   enter(.21,()=>local(720,482,-4,()=>{box(-133,-41,266,82,5,R);poster('TOKENS',0,-28,225,56,K,'center')}));
  }
- enter(.44,()=>txt(scenes[8].body,x,p?617:605,p?18:32,790,P,'center',-.6));
- enter(2.08,()=>para(scenes[8].joke,x,p?660:662,p?327:1150,p?20:34,Y,'center',845,1.12));
+ enter(.44,()=>txt(scenes[8].body,x,p?592:593,p?18.5:31,760,P,'center',-.6,p?365:1210));
+ enter(2.08,()=>para(scenes[8].joke,x,p?635:648,p?347:1160,p?19.5:32,Y,'center',845,1.14));
 }
 function love(x,y,w){
  if(still)return;
@@ -493,7 +560,7 @@ function cardPoster(){
  poster('THE ACCIDENTAL',49,250,981,154,K);poster('MANAGER',49,435,795,157,R);
  rays(865,455,101,K);scribble(56,610,652,K,-1);
  burst(791,850,239,.77,17,Y);art('boss',790,849,488,493);
- let stats=[['3,221','Work commits'],['1,463','Public GitHub commits'],['1,940','Chats across 8 assistants'],['142','Codex subagent threads']];
+ let stats=[['3,221','Work commits'],['1,463','Public GitHub commits'],['1,940','Chats across 8 assistants'],['$25K','Est. API value on one Mac']];
  for(let i=0;i<stats.length;i++){
   let yy=698+i*125;poster(stats[i][0],62,yy,200,65,K);
   txt(stats[i][1],63,yy+104,29,770,K,'left',-.7,495);
@@ -545,7 +612,7 @@ function drawScene(ctx,idx,time,layout,options={}){
  let s=stories[idx],fg=s.fg||K;
  c.save();c.fillStyle=s.bg;c.fillRect(0,0,layout.w,layout.h);
  c.translate(layout.x,layout.y);c.scale(layout.sc,layout.sc);c.lineJoin='round';c.lineCap='round';
- if(idx===0)cover();else if(s.id===8)billions();else if(idx===last)finalView();else article(s.id);
+ if(idx===0)cover();else if(s.id===8)billions();else if(s.id===19)receiptScene();else if(idx===last)finalView();else article(s.id);
  if(videoMode){
   if(mobile){mark(41,70,31,fg,s.bg);txt('@srps',66,78,23,930,fg,'left',-1.35);label(idx===0?'Jan 01 – Dec 26':'2026 Wrapped',403,76,12.5,fg,'right');}
   else {mark(100,66,41,fg,s.bg);txt('@srps',134,76,30,930,fg,'left',-1.5);label(idx===0?'2026':'2026 Wrapped',1353,74,16,fg,'right')}
@@ -706,6 +773,149 @@ function room(x,y,width){
  })
 }
 
+// A deliberately tiny ontology. Its only stakeholder is the coffee machine.
+function ontology(x,y,width){
+ local(x,y,0,()=>{
+  c.scale(width/580,width/580);
+  function node(x,y,w,bg,name,tilt,icon=null){
+   local(x,y,tilt,()=>{
+    box(-w/2+6,-43,w,103,43,K,K,4);
+    box(-w/2,-51,w,103,43,bg,K,4);
+    if(icon)icon(-w/2+55,0);
+    txt(name,icon?34:0,14,44,890,K,'center',-1.6,w-(icon?106:43))
+   })
+  }
+  function arrow(x1,y1,x2,y2){
+   const tilt=Math.atan2(y2-y1,x2-x1)*180/Math.PI,len=Math.hypot(x2-x1,y2-y1);
+   local(x1,y1,tilt,()=>{
+    line(0,0,len-4,0,K,5);
+    path('M'+(len-21)+' -13l18 13-18 13',null,K,5);
+   })
+  }
+  enter(.15,()=>node(-198,-122,168,G,'Me',-6,(a,b)=>mark(a,b,49,K,G)),14);
+  enter(.43,()=>{
+   arrow(-103,-120,67,-120);
+   txt('depends on',-19,-139,26,830,K,'center',-.7,158);
+  },6);
+  enter(.6,()=>{
+   local(168,-119,5,()=>{
+    circ(7,8,98,K,K,5);circ(0,0,98,Y,K,5);
+    path('M31 -37C82 -55 67 15 34 8L35 -7C56 -8 60 -34 31 -22Z',P,K,4);
+    path('M-51 -41L42 -41Q40 30 -5 30Q-48 30 -51 -41Z',P,K,4);
+    c.beginPath();c.ellipse(-4,-41,46.6,9,0,0,2*Math.PI);c.fillStyle='#653723';c.fill();c.strokeStyle=K;c.lineWidth=4;c.stroke();
+    circ(-22,-18,4,K);circ(10,-18,4,K);path('M-16 -4Q-7 11 5 -4',null,K,3.8);
+    for(let i=0;i<3;i++)local(-24+21*i,-59+(still?0:3*Math.sin(T*3+i)),0,()=>path('M0 0C11 -8 -9 -12 2 -22',null,K,3.8));
+    txt('Coffee',0,64,35,910,K,'center',-1.3,136)
+   });rays(259,-219,36,K);spark(284,-93,17,K)
+  },12);
+  enter(.93,()=>{
+   path('M109 -36Q-47 -13 -148 85',null,K,5);
+   path('M-144 63L-149 87L-124 86',null,K,5);
+   local(-83,12,-24,()=>{box(-43,-23,86,42,9,V);txt('is a',0,7,28,860,K,'center',-.8)});
+   arrow(178,-4,173,85);txt('contains',154,51,27,830,K,'right',-.8,127)
+  },6);
+  enter(1.07,()=>node(-164,155,214,P,'Drink',6),17);
+  enter(1.25,()=>node(143,149,270,F,'Caffeine',-4),17);
+  spark(-245,29,25,K,11);spark(-215,45,11,K,7);spark(-15,186,19,K,10)
+ })
+}
+
+let cacheEnabled=true;
+const billOptions=[
+ {amount:'$196K',range:'$138K–$233K',cap:'Full input price',alt:'With caching, about $25K.',joke:'Put it back. Put it back right now.'},
+ {amount:'$25K',range:'$16K–$34K',cap:'With caching',alt:'Without caching, about $196K.',joke:'My cheapest prompt? Closing the lid.'}
+];
+function paperReceipt(x,y,width){
+ local(x,y,-5,()=>{
+  c.scale(width/510,width/510);
+  const paper=new Path2D();paper.moveTo(-215,-218);
+  for(let i=0;i<20;i++) {let a=-215+i*21.5;paper.lineTo(a+10.75,-230);paper.lineTo(a+21.5,-218)}
+  paper.lineTo(215,218);
+  for(let i=0;i<20;i++){let a=215-i*21.5;paper.lineTo(a-10.75,230);paper.lineTo(a-21.5,218)}
+  paper.closePath();
+  local(9,11,0,()=>path(paper,K,K,4));path(paper,'#fff6d8',K,4);
+  const dashed=y=>{c.save();c.setLineDash([6,8]);line(-179,y,179,y,K,2.4);c.restore()};
+  mark(-148,-155,51,K,P);
+  poster('CONTEXT CAFÉ',28,-180,283,48,K,'center');
+  label('26 Dec 2026   /   @srps',0,-93,17.5,K,'center',350);
+  dashed(-72);
+  for(const [j,l,r] of [[0,'Assistants','8'],[1,'Tokens','~47.5B'],[2,'Cache reads',cacheEnabled?'~95%':'0%']]){
+   const y=-29+j*44;
+   enter(.33+j*.13,()=>{txt(l,-176,y,29,720,K,'left',-.8);txt(r,176,y,30,920,K,'right',-.7)},7)
+  }
+  dashed(82);
+  enter(.9,()=>{
+   label('API estimate',-176,130,20,K,'left',185);
+   poster(billOptions[+cacheEnabled].amount,178,101,153,39,K,'right');
+   const rng=random(826);
+   for(let j=-174;j<174;){const w=1.6+Math.floor(rng()*4);box(j,161,w,27,0,K);j+=w+2+Math.floor(rng()*5)}
+  },7);
+  spark(-255,-107,25,K,-9);spark(257,61,23,K,7);rays(219,-218,48,K);
+ })
+}
+function receiptScene(){
+ const p=mobile,d=billOptions[+cacheEnabled],x=p?215:94,a=p?'center':'left';
+ const headline=cacheEnabled?'$25,000':'$196,000';
+ enter(0,()=>{
+  if(p)label(scenes[19].tag,x,125,11.8,K,a,383);
+  else {circ(x+6,178,6,K);label(scenes[19].tag,x+24,184,17,K,a,608)}
+ },14);
+ enter(.07,()=>poster(headline,x-(p?0:6),p?151:228,p?369:654,p?97:171,K,a),22);
+ enter(.19,()=>{paperReceipt(p?215:1057,p?401:411,p?268:541)},34);
+ enter(.36,()=>{
+  txt(d.cap+'  ·  '+d.range,x,p?566:480,p?20.5:33,870,K,a,-.85,p?379:648);
+  txt(cacheEnabled?'Repeated context gets a discount.':'Every reread costs full price.',x,p?594:520,p?17.1:24,685,K,a,-.42,p?378:650)
+ },10);
+ if(videoMode)enter(1.05,()=>{local(x,p?634:584,0,()=>{
+  const w=p?316:449;box(p?-w/2:0,p?-23:-30,w,p?37:51,7,K);
+  txt(d.alt,p?0:w/2,p?2:5,p?17.8:25,840,Y,'center',-.45,w-18)
+ })},12);
+ enter(1.98,()=>para(d.joke,x,p?693:677,p?377:648,p?19.9:30,K,a,890,1.14),12)
+}
+
+let keywordIndex=0,keyboardAnchor=null;
+const keyboardJokes=[
+ 'My main language? “No, like this.”',
+ 'My second language? “Did you run it?”',
+ 'My formal dialect? “Prove it.”',
+ 'My release script? “Commit and push.”',
+ 'My last words? “One more thing.”'
+];
+function keyBoard(x,y,width){
+ const sc=width/620,turn=-6,tilt=turn*Math.PI/180;
+ if(!videoMode)keyboardAnchor={x:x-Math.sin(tilt)*120*sc,y:y+Math.cos(tilt)*120*sc,scale:sc,turn};
+ local(x,y,turn,()=>{
+  c.scale(sc,sc);
+  path(mobile?'M88 -179 C97 -237 188 -181 214 -208 C234 -232 186 -236 191 -208 C196 -174 256 -180 275 -209':'M82 -178 C68 -260 189 -191 181 -249 C174 -306 101 -269 120 -237 C136 -202 235 -195 255 -248',null,K,7);
+  local(mobile?276:258,mobile?-209:-248,20,()=>{box(-20,-25,40,44,12,K);line(-9,-25,-9,-41,K,6);line(9,-25,9,-41,K,6);line(-7,-16,7,-16,P,3)});
+  box(-277,-159,566,379,28,K,K,6);box(-281,-171,564,375,28,'#dbad7b',K,5);
+  box(-286,-194,569,377,27,P,K,5);
+  box(-266,-173,528,337,14,'#63544e',K,4);
+  const hits=[['Swift','TLA+','Rust','Go'],['TypeScript','Python','C#'],['JavaScript','Java','PowerShell']];
+  let index=0;
+  for(let row=0;row<3;row++){
+   const widths=[[138,134,126,98],[224,165,113],[184,112,206]][row];
+   let x=-256;
+   for(let j=0;j<hits[row].length;j++){
+    const name=hits[row][j],w=widths[j],y=-163+row*79;
+    const k=index++,pressed=still?0:Math.pow(mx(0,Math.sin(T*5-k*1.31)),10)*6;
+    const fill=[B,P,F,Y,V,G,P,'#ffb5a0',Y,B][k];
+    box(x,y+3,w,70,10,'#b08561',K,3.8);
+    box(x,y+pressed,w,59,9,fill,K,3.8);
+    txt(name,x+w/2,y+39+pressed,29,885,K,'center',-1,w-15);
+    x+=w+5
+   }
+  }
+  const push=still?0:Math.pow(mx(0,Math.sin(4*T-1.6)),9)*8;
+  box(-257,84,510,70,13,'#a33115',K,4);
+  box(-257,78+push,510,62,12,'#ff602a',K,4);
+  poster('TRY AGAIN',-32,89+push,276,39,K,'center');
+  local(119,109+push,0,()=>path('M31 -16V5H-25M-11 -9L-26 5L-11 19',null,K,6));
+  spark(-292,-225,31,K,0);rays(291,-164,48,K);spark(302,119,19,K,0);
+  enter(.89,()=>{local(-211,-210,-7,()=>{box(-43,-32,185,51,7,K,K,4);label('Language mix',48,2,18,P,'center',160)})},10)
+ })
+}
+
 const svg=(d,fill='none')=>'<svg width="24" height="24" viewBox="0 0 24 24" fill="'+fill+'" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
 const icons={
  grid:svg('<rect x="3.5" y="3.5" width="6.3" height="6.3" rx="1"/><rect x="14.2" y="3.5" width="6.3" height="6.3" rx="1"/><rect x="3.5" y="14.2" width="6.3" height="6.3" rx="1"/><rect x="14.2" y="14.2" width="6.3" height="6.3" rx="1"/>'),
@@ -745,6 +955,10 @@ function resize(){
  }
  if(p&&w<368)$('actions').style.fontSize='12px';else $('actions').style.fontSize='';
  $('keyHint').innerHTML=p?'Swipe to explore '+icons.forward.replace('width="24" height="24"','width="17" height="17"'):'<kbd>'+icons.back+'</kbd><kbd>'+icons.forward+'</kbd> to navigate';
+ const tools=$('priceTools');
+ tools.style.left=(x+sc*(p?215:94))+'px';tools.style.top=(y+sc*(p?635:586))+'px';
+ tools.style.fontSize=mx(p?11:10,mn(p?17:23,(p?14.9:19.8)*sc))+'px';
+ tools.style.transform=p?'translate(-50%,-50%)':'translateY(-50%)';
  if(ready){curtain=null;paint(performance.now())}
 }
 function announce(msg){clearTimeout(toastTimer);$('toast').hidden=false;$('toast').textContent=msg;toastTimer=setTimeout(()=>$('toast').hidden=true,2400)}
@@ -764,7 +978,9 @@ function updateButtons(){
  document.querySelector('meta[name="theme-color"]').content=s.bg;
  $('coverFoot').hidden=!landing;$('playCover').hidden=!landing;$('home').disabled=false;
  for(let id of ['nav','progress','num'])$(id).hidden=landing;
- $('roomTools').hidden=s.id!==18;
+ $('roomTools').hidden=s.id!==18;$('again').hidden=s.id!==21;
+ $('priceTools').hidden=s.id!==19;
+ $('cached').setAttribute('aria-pressed',String(cacheEnabled));$('uncached').setAttribute('aria-pressed',String(!cacheEnabled));
  $('actions').hidden=ix!==last;$('pageSave').hidden=ix===last||landing;
  $('num').textContent=pad(ix+1)+' / '+pad(stories.length);
  $('prev').disabled=ix===0;$('next').hidden=ix===last;
@@ -772,6 +988,12 @@ function updateButtons(){
  else iconButton($('toggle'),playing?'Pause':'Play',playing?icons.pause:icons.play);
  for(let id of ['chapters','progress'])Array.from($(id).children).forEach((el,j)=>el.setAttribute('aria-current',String(j===ix)));
  $('srTitle').textContent=pad(ix+1)+' · '+s.title;$('srText').textContent=[s.tag,s.body,s.joke,s.desc].filter(Boolean).join(' ');
+ if(s.id===21)$('srText').textContent=[s.tag,s.body,keyboardJokes[keywordIndex],s.desc].join(' ');
+ if(s.id===19){
+  const d=billOptions[+cacheEnabled];
+  $('srTitle').textContent=pad(ix+1)+' · The API receipt';
+  $('srText').textContent='Hypothetical API cost in USD for 47.5 billion tokens on one Mac. '+d.cap+', about '+d.amount+'. Scenario range '+d.range+'. '+d.alt+' '+d.joke+' Actual spending unknown.'
+ }
  if(document.activeElement?.closest('[hidden]'))$('toggle').focus({preventScroll:true});
 }
 function progress(){
@@ -782,6 +1004,12 @@ function paint(now){
  const idle=landing?mx(0,(now-artStart)/1000):elapsed;
  let showStatic=reduced()||(!playing&&!landing);
  drawScene(ctx,ix,idle,layout,{still:showStatic});
+ if(stories[ix].id===21&&keyboardAnchor){
+  const button=$('again'),{x,y,sc}=layout,b=keyboardAnchor;
+  button.style.left=x+b.x*sc+'px';button.style.top=y+b.y*sc+'px';
+  button.style.width=510*b.scale*sc+'px';button.style.height=mx(31,83*b.scale*sc)+'px';
+  button.style.transform='translate(-50%,-50%) rotate('+b.turn+'deg)'
+ }
  if(stories[ix].id===18 && roomAnchor){
   const widget=$('roomTools'),{x,y,sc,p}=layout;
   if(widget.dataset.pos!==[x,y,sc,p].join('/')){
@@ -818,6 +1046,8 @@ function selectPage(idx,play=false,cover=false,offset=0,automatic=false){
   let snapshot=document.createElement('canvas');snapshot.width=cv.width;snapshot.height=cv.height;snapshot.getContext('2d').drawImage(cv,0,0);
   curtain={snapshot,start:now,dir:next>prev?1:-1}
  }else curtain=null;
+ if(stories[next].id===19&&prev!==next)cacheEnabled=true;
+ if(stories[next].id===21&&prev!==next)keywordIndex=0;
  landing=next===0&&cover;ix=next;elapsed=offset;
  playing=play&&!landing;artStart=now-(landing?900:0);since=now-elapsed*1000;
  updateButtons();syncSound(!automatic);paint(now);queue()
@@ -834,14 +1064,34 @@ function toggle(){
  syncSound();updateButtons();queue()
 }
 function launch(){selectPage(0,true,false)}
-function openIndex(){
+const publicUrl=document.querySelector('link[rel=canonical]')?.href||'';
+let linkToCopy=publicUrl,restoreSources=false;
+const totalsByAssistant=[
+ ['$12,200','$102,000'],['$5,700','$61,200'],['$6,000','$26,200'],['$730','$5,100'],
+ ['$350','$1,300'],['$80','$160'],['$60','$95'],['$40','$170'],['~$25K','~$196K']
+];
+function setBreakdown(full){
+ $('cachedSummary').hidden=full;$('fullSummary').hidden=!full;
+ [...$('tokenTable').querySelectorAll('tbody td:last-child,tfoot td:last-child')].forEach((el,k)=>el.textContent=totalsByAssistant[k][+full])
+}
+function openIndex(priceOnly=false){
  if(dialog.open)return;
- menuResume=playing;if(playing)toggle();dialog.showModal();$('close').focus({preventScroll:true})
+ const full=priceOnly&&!cacheEnabled;
+ restoreSources=$('sources').open;
+ dialog.classList.toggle('receipt-mode',priceOnly);
+ $('menuTitle').textContent=priceOnly?'API receipt':'Chapters';
+ linkToCopy=publicUrl+(priceOnly?(full?'#receipt-full':'#receipt'):'');
+ clearTimeout(copyLink.timer);
+ if(publicUrl){$('copyLink').innerHTML=icons.copy+'Copy link';$('copyLink').classList.remove('copied')}
+ setBreakdown(full);
+ if(priceOnly)$('sources').open=true;
+ menuResume=playing;if(playing)toggle();dialog.showModal();dialog.scrollTop=0;$('close').focus({preventScroll:true})
 }
 function closeIndex(restore=true){
- if(!dialog.open)return;dialog.close();if(restore&&menuResume&&!playing){since=performance.now()-1000*elapsed;playing=true;syncSound();updateButtons();queue()}menuResume=false
+ if(!dialog.open)return;dialog.close();
+ if(dialog.classList.contains('receipt-mode'))$('sources').open=restoreSources;
+ if(restore&&menuResume&&!playing){since=performance.now()-1000*elapsed;playing=true;syncSound();updateButtons();queue()}menuResume=false
 }
-const publicUrl=document.querySelector('link[rel=canonical]')?.href||'';
 function updateRoomControls(){
  $('finish').innerHTML='Floor · '+finishes[roomFinish]+' '+svg('<path d="M3 11a9 9 0 1 1 3.5 8M3 4v7h7"/>');
  $('finish').style.setProperty('--sample',['#edab62','#ece2c9','#727988'][roomFinish]);
@@ -856,18 +1106,27 @@ function changeRoom(floor){
 }
 async function copyLink(){
  try{
-  await navigator.clipboard.writeText(publicUrl);
+  await navigator.clipboard.writeText(linkToCopy);
   const el=$('copyLink');el.innerHTML=icons.copy+'Copied!';el.classList.add('copied');
   clearTimeout(copyLink.timer);copyLink.timer=setTimeout(()=>{el.innerHTML=icons.copy+'Copy link';el.classList.remove('copied')},2000)
- }catch{window.prompt('Copy the recap link',publicUrl)}
+ }catch{window.prompt('Copy the recap link',linkToCopy)}
+}
+function changePrice(on){
+ if(playing)toggle();curtain=null;cacheEnabled=on;updateButtons();paint(performance.now())
 }
 function buildControls(){
+ $('cached').onclick=()=>changePrice(true);$('uncached').onclick=()=>changePrice(false);
+ $('mathShortcut').onclick=()=>openIndex(true);
+ $('again').onclick=()=>{
+  if(playing)toggle();curtain=null;keywordIndex=(keywordIndex+1)%keyboardJokes.length;
+  updateButtons();paint(performance.now())
+ };
  updateRoomControls();
  $('finish').onclick=()=>changeRoom(true);$('lighting').onclick=()=>changeRoom(false);
  if(publicUrl){$('copyLink').hidden=false;$('copyLink').innerHTML=icons.copy+'Copy link';$('copyLink').onclick=copyLink}
  $('chatTally').innerHTML=savedChats.map(([name,total])=>'<tr><td>'+name+'</td><td>'+fmt(total)+'</td></tr>').join('');
  $('contents').innerHTML=icons.grid;$('pageSave').innerHTML=icons.down;$('start').innerHTML=icons.play+'Play recap';
- $('runtime').innerHTML=icons.time+'2:08';$('prev').innerHTML=icons.back;$('next').innerHTML=icons.forward;
+ $('runtime').innerHTML=icons.time+Math.floor(end/60)+':'+pad(end%60);$('prev').innerHTML=icons.back;$('next').innerHTML=icons.forward;
  $('close').innerHTML=icons.close;$('save').innerHTML=icons.down+'Save card';$('copy').innerHTML=icons.copy+'Copy stats';$('share').innerHTML=icons.share;
  soundUI();
  for(let [i,s] of stories.entries()){
@@ -877,7 +1136,7 @@ function buildControls(){
   let pr=document.createElement('button');pr.title=s.name;pr.setAttribute('aria-label',s.name);pr.append(document.createElement('i'));pr.onclick=()=>selectPage(i,playing&&i!==0,i===0);
   $('progress').append(pr)
  }
- $('home').onclick=()=>selectPage(0,false,true);$('contents').onclick=openIndex;$('close').onclick=()=>closeIndex();
+ $('home').onclick=()=>selectPage(0,false,true);$('contents').onclick=()=>openIndex();$('close').onclick=()=>closeIndex();
  dialog.oncancel=e=>{e.preventDefault();closeIndex()};dialog.onclick=e=>{if(e.target===dialog){let b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)closeIndex()}};
  $('start').onclick=launch;$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('toggle').onclick=toggle;
  $('sound').onclick=()=>{muted=!muted;soundUI();syncSound()};
@@ -901,7 +1160,7 @@ async function shareCard(){
  try{await navigator.share({files:[cardFile],title:'Sérgio’s 2026 Wrapped'})}catch(e){if(e.name!=='AbortError')saveCard()}
 }
 async function copyStats(){
- const s='@srps · 2026 Wrapped — The accidental manager\n3,221 work commits · 1,463 public GitHub commits · 22 Conduit releases\n1,940 chats across 8 coding assistants · 142 Codex subagent threads\n100 Codex prompts at 3 a.m. Zero at 7 a.m.'+(publicUrl?'\n'+publicUrl:'');
+ const s='@srps · 2026 Wrapped — The accidental manager\n3,221 work commits · 1,463 public GitHub commits · 22 Conduit releases\n1,940 chats across 8 coding assistants · 142 Codex subagent threads\n10+ languages, including Swift, TLA+ and Rust. My main one? “No, like this.”\nOne Mac · ~47.5B tokens · ~$25K at API rates with caching (estimate)\n100 Codex prompts at 3 a.m. Zero at 7 a.m.'+(publicUrl?'\n'+publicUrl:'');
  try{await navigator.clipboard.writeText(s);announce('Stats copied.')}catch{
   const area=document.createElement('textarea');area.value=s;area.style.cssText='position:fixed;left:2%;top:2%;opacity:0.01';document.body.append(area);area.select();
   let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();if(!ok)window.prompt('Copy your recap',s);else announce('Stats copied.')
@@ -943,7 +1202,14 @@ async function init(){
  await Promise.all([document.fonts.load('400 120px Poster'),document.fonts.load('650 28px Sans'),document.fonts.load('900 42px Sans'),...Object.entries(assets).map(async([key,src])=>{let im=new Image();im.src=src;await im.decode();imgs[key]=im})]);
  buildControls();resize();interactions();updateButtons();cardCanvas=makeCard();
  cardCanvas.toBlob(b=>{if(!b)return;cardBlob=b;try{cardFile=new File([b],'srps-2026-card.png',{type:b.type});if(navigator.canShare?.({files:[cardFile]}))$('share').hidden=false}catch{}},'image/png');
- ready=true;artStart=performance.now()-65;paint(performance.now());$('status').hidden=true;queue()
+ ready=true;artStart=performance.now()-65;
+ function jumpToPreview(){
+  const full=location.hash==='#receipt-full',hash=full?'#receipt':location.hash;
+  const target=stories.findIndex(s=>s.slug&&'#'+s.slug===hash);
+  if(target>0){if(dialog.open)closeIndex(false);selectPage(target,false);curtain=null;if(hash==='#receipt')changePrice(!full);else paint(performance.now())}
+ }
+ window.addEventListener('hashchange',jumpToPreview);jumpToPreview();
+ paint(performance.now());$('status').hidden=true;queue()
 }
 init().catch(err=>{console.error(err);$('status').textContent='This browser couldn’t load the recap. Try refreshing in Chrome, Safari or Firefox.'});
 
