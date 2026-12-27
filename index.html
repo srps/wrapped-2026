@@ -166,7 +166,7 @@ details a{font-weight:800;text-underline-offset:2px}
 <button id="again" aria-label="Try again for another instruction" title="Try another instruction" hidden></button>
 <div id="priceTools" role="group" aria-label="Compare API cost estimates" hidden><div id="priceSwitch"><button id="cached" aria-pressed="true">With caching</button><button id="uncached" aria-pressed="false">Without caching</button></div><button id="mathShortcut" aria-label="Show estimates by assistant" title="Show estimates by assistant" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18v-5m7 5V6m7 12V9"/></svg></button></div>
 <div id="actions" hidden><button class="big" id="save"></button><button class="minor" id="copy"></button><button class="circle" id="share" aria-label="Share the recap card" title="Share card" hidden></button></div>
-<footer><div id="coverFoot"><span id="dates">Jan 01 — Dec 26, 2026</span><span id="keyHint"></span></div><span id="num" hidden></span><nav id="progress" aria-label="Jump to a chapter" hidden></nav><div id="nav" hidden><button id="prev" class="circle" aria-label="Previous chapter" title="Previous"></button><button id="toggle" class="circle"></button><button id="next" class="circle" aria-label="Next chapter" title="Next"></button></div></footer>
+<footer><div id="coverFoot"><span id="dates">Jan 01 — Dec 27, 2026</span><span id="keyHint"></span></div><span id="num" hidden></span><nav id="progress" aria-label="Jump to a chapter" hidden></nav><div id="nav" hidden><button id="prev" class="circle" aria-label="Previous chapter" title="Previous"></button><button id="toggle" class="circle"></button><button id="next" class="circle" aria-label="Next chapter" title="Next"></button></div></footer>
 <section class="sr-only" aria-live="polite" aria-atomic="true"><h1 id="srTitle"></h1><p id="srText"></p></section>
 <div id="toast" role="status" hidden></div>
 <div id="status">Unwrapping 2026…</div>
@@ -175,13 +175,13 @@ details a{font-weight:800;text-underline-offset:2px}
 <dialog id="menu" aria-labelledby="menuTitle"><div class="dhead"><h2 id="menuTitle">Chapters</h2><button id="copyLink" hidden>Copy link</button><button id="close" aria-label="Close chapters"></button></div><div id="chapters"></div>
 <p class="howto" style="padding:0 24px 12px;margin:0;font-size:15px;font-weight:650">Swipe or use the arrow keys to move. Tap the centre or press Space to pause. Use the download arrow to save a chapter.</p>
 <details id="sources"><summary>Behind the numbers</summary>
-<p>January 1 to December 26, 2026. The GitHub totals cover my public and private activity. Only aggregate counts appear here for private repositories. My local work and assistant records come from one Mac. I didn’t estimate missing activity on my Windows desktop, WSL2, two other Macs or phone. The app loads its art and soundtrack from this site. It has no analytics or third-party embeds.</p>
+<p>The GitHub totals cover my public and private activity from January 1 to December 27, 2026, at 21:05 Lisbon time. Only aggregate counts appear here for private repositories. My work and assistant records cover one Mac through December 26. I didn’t estimate missing activity on my Windows desktop, WSL2, two other Macs or phone. The app loads its art and soundtrack from this site. It has no analytics or third-party embeds.</p>
 <p><b>At work</b> · 3,221 distinct non-merge commits I authored on the default branches available locally, across 215 dates. The last three months account for 1,602 of those commits. Commit and pull request counts miss time spent on research, scoping work and waiting for product decisions. I also worked on search, AI agents and testing. I used file paths for the infrastructure and benchmark counts. In November and December, 194 commits touched infrastructure, deployment or CI files. Across the year, 74 touched benchmark files on 39 dates. These are subsets of the total. I counted commits, so one audit or benchmark run can span many changes.</p>
 <p><b>Ontology</b> · I researched and built this entire project on my own. I defined a vocabulary, modelled relationships, wrote rules to check the graph and tested what it could infer. The whole project accounts for 2,169 of my 3,221 work commits (67%) across 132 dates. This includes implementation and testing. The coffee graph is for the roast.</p>
-<p><b>GitHub commits</b> · I counted commits attributed to my GitHub account on default branches, including merges. I found 1,448 public and 1,112 private commits. The same 32 commit IDs appeared in both sets, leaving <b>2,528 distinct GitHub commits</b>.</p>
-<p><b>Counting each commit once</b> · 197 private commits were already in the work tally. That leaves 883 private commits beyond work and public GitHub combined. The total is <b>5,552 distinct commits</b> across work and GitHub (3,221 + 2,528 − 197).</p>
-<p><b>Pull requests</b> · I opened <b>1,021 GitHub pull requests</b> (274 public and 747 private). Of the public ones, 263 had merged by the cutoff.</p>
-<p><b>Conduit</b> · This one app accounts for 1,359 of my 1,448 public commits (94%). I opened 251 pull requests and 248 merged. In all, 119 issues closed and I published <a href="https://github.com/srps/Conduit/releases" target="_blank" rel="noopener noreferrer">22 releases</a>.</p>
+<p><b>GitHub commits</b> · I counted commits attributed to my GitHub account on default branches, including merges. I found 1,554 public and 1,458 private commits. The same 32 commit IDs appeared in both sets, leaving <b>2,980 distinct GitHub commits</b>.</p>
+<p><b>Counting each commit once</b> · 197 private commits were already in the work tally. That leaves 1,229 private commits beyond work and public GitHub combined. The total is <b>6,004 distinct commits</b> across work and GitHub (3,221 + 2,980 − 197).</p>
+<p><b>Pull requests</b> · I opened <b>1,253 GitHub pull requests</b> (312 public and 941 private). Of those, <b>1,196 merged</b> (297 public and 899 private). By merge date, 15 landed on December 26 and 242 on December 27. Those 257 are included in the annual total.</p>
+<p><b>Conduit</b> · This one app accounts for 1,462 of my 1,554 public commits (94%). I opened 289 pull requests and 282 merged. In all, 131 issues closed and I published <a href="https://github.com/srps/Conduit/releases" target="_blank" rel="noopener noreferrer">22 releases</a>.</p>
 <p><b>New workflow</b> · I stopped writing code by hand and used agents to build entire projects in languages I’m still learning. My job became writing specs, reviewing changes and deciding what would count as correct. The 10+ languages include programming, scripting and specification languages in my local commits. Swift, TLA+ and Rust all made the keyboard. It’s a sample, and says nothing about fluency.</p>
 <p><b>Formal methods</b> · When a problem calls for it, I model how a system behaves in TLA+ or write a proof in Lean. For property-based testing, I use fast-check and Hypothesis to generate inputs and look for counterexamples.</p>
 <p><b>Benchmarks</b> · I built tools to compare coding agents on the same assignments, evaluated models on synthetic cases and checked inference speed against output quality. The 74-commit figure covers work repositories only.</p>
@@ -235,7 +235,7 @@ const scenes=[
  {name:'The first hire',at:3,bg:Y,art:'stack',tag:'January 15   /   First side quest',title:'I wrote a guide to writing guides.',body:'I made an AI skill that writes instructions for other coding agents.',joke:'Two weeks in, I’d automated onboarding.'},
  {name:'The auditions',at:10,bg:V,tag:'The auditions   /   2026',title:'8 coding assistants.',body:'By December I’d built a tool to give agents identical coding tasks and grade their work.',joke:'The free trial became a job interview.',desc:'Cursor, Codex, Gemini CLI, GitHub Copilot, OpenCode, Pi, Claude Code and Antigravity.'},
  {name:'The day job',at:24,bg:G,tag:'The day job   /   215 active days',title:'3,221 work commits.',body:'1,602 landed in Q4. Commit and PR counts miss the time I spent scoping work and waiting for product decisions.',joke:'Still no green square for patience.',desc:'Monthly work commit totals from January to December were 51, 74, 211, 148, 248, 198, 255, 276, 158, 590, 512 and 500.'},
- {name:'The tiny app',at:48,bg:P,art:'tiny',tag:'June onward   /   Conduit',title:'94% of my public commits.',body:'Of my 1,448 public commits, 1,359 went to Conduit, a Mac proxy app that fits in the menu bar.',joke:'Tiny icon. 251 pull requests.'},
+ {name:'The tiny app',at:48,bg:P,art:'tiny',tag:'June onward   /   Conduit',title:'94% of my public commits.',body:'Of my 1,554 public commits, 1,462 went to Conduit, a Mac proxy app that fits in the menu bar.',joke:'Tiny icon. 289 pull requests.'},
  {name:'Work–life balance',at:55,bg:B,art:'play',tag:'May to September   /   Side quests',title:'Work–life balance.',body:'I put Unreal Tournament on a Mac. Then I put a coding agent on my Nintendo Switch.',joke:'I got the devices backwards.'},
  {name:'The promotion',at:68,bg:Y,art:'boss',tag:'January–June   /   July–December',title:'2 → 140 Codex subagents.',body:'Two helper threads in the first half. Then 140 in the second, plus 436 automated Codex runs.',joke:'I’m middle management on my own laptop.'},
  {name:'The short version',at:91,bg:F,tag:'My Codex prompts   /   By quarter',title:'Fewer words. More orders.',body:'My median prompt shrank from 36 words to 21. I sent 134 prompts in Q1 and 1,531 in Q4.',joke:'I sent “commit and push” eight times.',desc:'Median words per prompt by quarter, rounded. Q1 36, Q2 37, Q3 27, Q4 21.'},
@@ -244,9 +244,9 @@ const scenes=[
  {name:'Under the hood',at:120,bg:G,tag:'Machine learning   /   December',title:'I built the engine.',body:'I wrote CPU inference engines and fused operations in ML graphs. Three calculations, one pass.',joke:'Even my matrix multiplications carpool.',desc:'Query, key and value projections can be computed together in a fused operation.'},
  {name:'The speed trials',at:127,bg:Y,art:'speed',tag:'Benchmarks   /   74 commits',title:'39 days on the bench.',body:'I built benchmarks to compare inference speed and check that different engines agreed.',joke:'Being wrong, but faster, didn’t count.'},
  {name:'The night shift',at:134,bg:N,fg:P,art:'night',tag:'The night shift   /   Local time',title:'3 AM.',body:'I sent Codex 100 prompts between 3 and 4 a.m. Between 7 and 8 a.m.? Zero.',joke:'I’m a morning person. Just from the night before.'},
- {name:'The Christmas build',at:140,bg:'#ff976b',tag:'Maintaining Conduit   /   Dec 25',title:'22 releases.',body:'I maintain Conduit end to end, from code and tests to docs and updates. I shipped v0.8.0 on Christmas Day.',joke:'Some people got socks. I shipped SOCKS5.',desc:'248 of my 251 Conduit pull requests merged. The project closed 119 issues.'},
+ {name:'The Christmas build',at:140,bg:'#ff976b',tag:'Maintaining Conduit   /   Dec 25',title:'22 releases.',body:'I maintain Conduit end to end, from code and tests to docs and updates. I shipped v0.8.0 on Christmas Day.',joke:'Some people got socks. I shipped SOCKS5.',desc:'282 of my 289 Conduit pull requests merged. The project closed 131 issues.'},
  {name:'My favourite user',at:154,bg:F,art:'heart',tag:'One last side quest   /   January–August',title:'1,025 Pokémon.',body:'A 30-minute terminal greeter grew into a full Pokédex for my daughter.',joke:'Every bit of scope creep was worth it.'},
- {name:'My recap card',at:161,bg:P,art:'boss',title:'The accidental manager.',body:'Sérgio’s 2026 Wrapped. 5,552 distinct commits across work and GitHub. 1,021 GitHub pull requests opened. 1,940 saved chats across eight coding assistants. About $25,000 in estimated API value on one Mac. 100 Codex prompts at 3 a.m. Zero at 7 a.m.'},
+ {name:'My recap card',at:161,bg:P,art:'boss',title:'The accidental manager.',body:'Sérgio’s 2026 Wrapped. 6,004 distinct commits across work and GitHub. 1,253 GitHub pull requests opened, 1,196 merged. 1,940 saved chats across eight coding assistants. About $25,000 in estimated API value on one Mac. 100 Codex prompts at 3 a.m. Zero at 7 a.m.'},
  {name:'Eight inboxes',at:16,bg:'#a9e3ce',tag:'One Mac   /   Eight assistants',title:'1,940 saved chats.',body:'I saved 400 Cursor chats in Q2. In October alone, I sent Claude Code 857 messages.',joke:'Eight ways to hear “You’re absolutely right.”',desc:'Cursor 639, Codex 380, Claude Code 358, GitHub Copilot 239, Antigravity 138, OpenCode 104, Pi 64 and Gemini CLI 18. Counts are saved sessions on one Mac.'},
  {name:'The group project',at:62,bg:'#ffad80',tag:'August 18   /   The group project',title:'6 assistants. One Tuesday.',body:'I used Cursor, Claude Code, Antigravity, GitHub Copilot, Codex and Pi in a single day.',joke:'A group project with one human.'},
  {name:'The home build',at:147,bg:'#adcfff',tag:'Away from the keyboard   /   Almost',title:'The home build.',body:'I modelled our house in Blender to try out materials and see how the light would fall.',joke:'I gave beige a staging environment.',desc:'An imaginary room with three floor finishes and two lighting options. Change either setting to compare them.'},
@@ -254,7 +254,7 @@ const scenes=[
  {name:'A team of one',at:32,bg:V,tag:'Ontology   /   132 active days',title:'A team of one.',body:'I researched and built an entire ontology system solo. It maps relationships between concepts. That’s 2,169 commits, 67% of my work total.',joke:'I finally documented my dependency on coffee.',desc:'An example graph links me to coffee, a drink that contains caffeine.',slug:'ontology'},
  {name:'My new keyboard',at:75,bg:'#a7dfca',tag:'New workflow   /   10+ languages',title:'I stopped writing code by hand.',body:'I built entire projects in languages I’m still learning. I wrote specs, directed agents and reviewed their work.',joke:'My main language? “No, like this.”',desc:'The keyboard mixes programming, scripting and specification languages, including Swift, TLA+ and Rust. Press Try again for another instruction.',slug:'workflow'},
  {name:'Prove it',at:83,bg:'#ffdb83',art:'judge',tag:'Formal methods   /   Property testing',title:'Prove it.',body:'I started modelling tricky cases in TLA+ and writing proofs in Lean. fast-check and Hypothesis hunt for counterexamples.',joke:'“Works on my machine” is inadmissible.',desc:'I use formal methods where they help. The judge holds up a check mark and raises a gavel.',slug:'proofs'},
- {name:'The GitHub tally',at:40,bg:F,tag:'GitHub   /   Public + private',title:'1,021 pull requests.',body:'I made 3,221 commits at work and 2,528 on GitHub. With 197 in both, that’s 5,552 distinct commits.',joke:'My “low PR count” had privacy settings.',desc:'I opened 274 public and 747 private pull requests. Of 1,448 public and 1,112 private commits, 32 appeared in both and counted once.',slug:'github'}
+ {name:'The GitHub tally',at:40,bg:F,tag:'GitHub   /   Public + private',title:'1,253 pull requests.',body:'I opened 1,253 PRs this year. Of the 1,196 that merged, 257 landed on December 26 and 27 alone.',joke:'So much for a quiet weekend.',desc:'I opened 312 public and 941 private pull requests. Of 1,554 public and 1,458 private commits, 32 appeared in both and counted once.',slug:'github'}
 ];
 const stories=scenes.map((s,id)=>({...s,id})).sort((a,b)=>a.at-b.at);
 const end=168,last=stories.length-1,imgs={},mx=Math.max,mn=Math.min,clamp=x=>mn(1,mx(0,x)),ease=t=>1-(1-clamp(t))**4;
@@ -357,7 +357,7 @@ const sets={
  20:[['A TEAM',112,91],['OF ONE.',131,100]],
  21:[['I STOPPED',93,87],['WRITING CODE',85,84],['BY HAND.',102,90]],
  22:[['PROVE IT.',149,139]],
- 23:[['1,021',171,122],['PULL REQUESTS',78,72]]
+ 23:[['1,253',171,122],['PULL REQUESTS',78,72]]
 };
 function headLine(id,s,x,y,w,h,fg,align){
  if(id===6&&s.includes('→')){
@@ -366,7 +366,7 @@ function headLine(id,s,x,y,w,h,fg,align){
   local(b,cy,0,()=>{let d=cr-b;c.scale(d/100,h/140);path('M0 -9 L66 -9 L45 -33 L58 -45 L100 0 L58 45 L45 33 L66 9 L0 9Z',R)});
   enter(.52,()=>poster('140',cr+ww*.045,y,ww*.50,h,fg),22);return
  }
- if(!still&&T<1.12&&['3,221','94%','1,021','1,025','22','39 DAYS','1,940'].includes(s)){
+ if(!still&&T<1.12&&['3,221','94%','1,253','1,025','22','39 DAYS','1,940'].includes(s)){
    let count=parseInt(s.replace(',','')),part=Math.round(count*(1-(1-clamp((T-.1)/1.02))**3));
    s=fmt(part)+(s.includes('%')?'%':s.endsWith(' DAYS')?' DAYS':'')
  }
@@ -566,7 +566,7 @@ function cardPoster(){
  poster('THE ACCIDENTAL',49,250,981,154,K);poster('MANAGER',49,435,795,157,R);
  rays(865,455,101,K);scribble(56,610,652,K,-1);
  burst(791,850,239,.77,17,Y);art('boss',790,849,488,493);
- let stats=[['5,552','Distinct commits'],['1,021','GitHub pull requests opened'],['1,940','Chats across 8 assistants'],['$25K','Est. API value on one Mac']];
+ let stats=[['6,004','Distinct commits'],['1,253','GitHub pull requests opened'],['1,940','Chats across 8 assistants'],['$25K','Est. API value on one Mac']];
  for(let i=0;i<stats.length;i++){
   let yy=698+i*125;poster(stats[i][0],62,yy,200,65,K);
   txt(stats[i][1],63,yy+104,29,770,K,'left',-.7,495);
@@ -620,7 +620,7 @@ function drawScene(ctx,idx,time,layout,options={}){
  c.translate(layout.x,layout.y);c.scale(layout.sc,layout.sc);c.lineJoin='round';c.lineCap='round';
  if(idx===0)cover();else if(s.id===8)billions();else if(s.id===19)receiptScene();else if(idx===last)finalView();else article(s.id);
  if(videoMode){
-  if(mobile){mark(41,70,31,fg,s.bg);txt('@srps',66,78,23,930,fg,'left',-1.35);label(idx===0?'Jan 01 – Dec 26':'2026 Wrapped',403,76,12.5,fg,'right');}
+  if(mobile){mark(41,70,31,fg,s.bg);txt('@srps',66,78,23,930,fg,'left',-1.35);label(idx===0?'Jan 01 – Dec 27':'2026 Wrapped',403,76,12.5,fg,'right');}
   else {mark(100,66,41,fg,s.bg);txt('@srps',134,76,30,930,fg,'left',-1.5);label(idx===0?'2026':'2026 Wrapped',1353,74,16,fg,'right')}
   const left=mobile?26:86,step=(W-2*left)/stories.length;
   for(let j=0;j<stories.length;j++){
@@ -933,7 +933,7 @@ function githubTally(x,y,width){
   label('PRs opened',189,-149,21,P,'center',147);
   line(-252,-40,250,-40,K,2.4);
   box(-260,45,520,83,10,Y,K,3.8);
-  const rows=[['Public','1,448','274'],['Private','1,112','747'],['Unique','2,528','1,021']];
+  const rows=[['Public','1,554','312'],['Private','1,458','941'],['Unique','2,980','1,253']];
   rows.forEach(([tag,count,prs],j)=>enter(.31+.14*j,()=>{
    let cy=-82+84*j;
    local(-224,cy,0,()=>{
@@ -1204,7 +1204,7 @@ async function shareCard(){
  try{await navigator.share({files:[cardFile],title:'Sérgio’s 2026 Wrapped'})}catch(e){if(e.name!=='AbortError')saveCard()}
 }
 async function copyStats(){
- const s='@srps · 2026 Wrapped — The accidental manager\n5,552 distinct commits · 3,221 at work + 2,528 on GitHub − 197 in both\nGitHub commits · 1,448 public + 1,112 private − 32 in both\n1,021 GitHub PRs opened · 274 public + 747 private\n22 Conduit releases\n1,940 chats across 8 coding assistants · 142 Codex subagent threads\n10+ languages, including Swift, TLA+ and Rust. My main one? “No, like this.”\nOne Mac · ~47.5B tokens · ~$25K at API rates with caching (estimate)\n100 Codex prompts at 3 a.m. Zero at 7 a.m.'+(publicUrl?'\n'+publicUrl:'');
+ const s='@srps · 2026 Wrapped — The accidental manager\n6,004 distinct commits · 3,221 at work + 2,980 on GitHub − 197 in both\nGitHub commits · 1,554 public + 1,458 private − 32 in both\n1,253 GitHub PRs opened · 312 public + 941 private\n1,196 merged · 257 on Dec 26–27 alone\n22 Conduit releases\n1,940 chats across 8 coding assistants · 142 Codex subagent threads\n10+ languages, including Swift, TLA+ and Rust. My main one? “No, like this.”\nOne Mac · ~47.5B tokens · ~$25K at API rates with caching (estimate)\n100 Codex prompts at 3 a.m. Zero at 7 a.m.'+(publicUrl?'\n'+publicUrl:'');
  try{await navigator.clipboard.writeText(s);announce('Stats copied.')}catch{
   const area=document.createElement('textarea');area.value=s;area.style.cssText='position:fixed;left:2%;top:2%;opacity:0.01';document.body.append(area);area.select();
   let ok=false;try{ok=document.execCommand('copy')}catch{}area.remove();if(!ok)window.prompt('Copy your recap',s);else announce('Stats copied.')
